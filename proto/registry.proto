@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package registry;
+option go_package = "github.com/vaibhav/netmesh/proto/registrypb";
+
+service RegistryService {
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+  rpc ListWorkers(ListWorkersRequest) returns (ListWorkersResponse);
+}
+
+message RegisterRequest {
+  string worker_id = 1;
+  string address = 2;
+  string zone = 3;
+  string subnet = 4;
+  int32 vlan = 5;
+}
+
+message RegisterResponse {
+  bool ok = 1;
+}
+
+message HeartbeatRequest {
+  string worker_id = 1;
+}
+
+message HeartbeatResponse {
+  bool ok = 1;
+}
+
+message ListWorkersRequest {
+  bool healthy_only = 1;
+}
+
+message WorkerInfo {
+  string worker_id = 1;
+  string address = 2;
+  string zone = 3;
+  string subnet = 4;
+  int32 vlan = 5;
+  bool healthy = 6;
+  string last_heartbeat = 7;
+}
+
+message ListWorkersResponse {
+  repeated WorkerInfo workers = 1;
+}

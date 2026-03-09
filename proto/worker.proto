@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package worker;
+option go_package = "github.com/vaibhav/netmesh/proto/workerpb";
+
+service WorkerService {
+  rpc Process(ProcessRequest) returns (ProcessResponse);
+  rpc Health(HealthRequest) returns (HealthResponse);
+}
+
+message ProcessRequest {
+  string request_id = 1;
+  string key = 2;
+  string payload = 3;
+}
+
+message ProcessResponse {
+  string worker_id = 1;
+  string result = 2;
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  bool ok = 1;
+}
